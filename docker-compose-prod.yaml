@@ -1,0 +1,21 @@
+
+services:
+  
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    env_file:
+      - .env.production
+    ports:
+      - 5000:5000
+    volumes:
+      - ./backend:/app
+    networks:
+      - app-network
+
+
+
+networks:
+  app-network:
